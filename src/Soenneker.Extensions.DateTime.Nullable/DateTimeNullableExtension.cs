@@ -16,16 +16,9 @@ public static class DateTimeNullableExtension
     [Pure]
     public static bool IsEqualTo(this System.DateTime? dateTime, System.DateTime? target)
     {
-        if (dateTime is null && target == null)
-            return true;
+        if (!dateTime.HasValue || !target.HasValue)
+            return dateTime.HasValue == target.HasValue;
 
-        // If only one of them is null, they are not equal
-        if (dateTime is null || target == null)
-            return false;
-
-        if (dateTime.Value.Date != target.Value.Date)
-            return false;
-
-        return true;
+        return dateTime.GetValueOrDefault().Date == target.GetValueOrDefault().Date;
     }
 }
