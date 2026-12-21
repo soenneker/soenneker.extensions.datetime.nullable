@@ -19,6 +19,7 @@ public static class DateTimeNullableExtension
         if (!dateTime.HasValue || !target.HasValue)
             return dateTime.HasValue == target.HasValue;
 
-        return dateTime.GetValueOrDefault().Date == target.GetValueOrDefault().Date;
+        return (ulong)dateTime.GetValueOrDefault().Ticks / System.TimeSpan.TicksPerDay ==
+               (ulong)target.GetValueOrDefault().Ticks / System.TimeSpan.TicksPerDay;
     }
 }
